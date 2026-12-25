@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "python",
+  "name": "Python",
+  "subtitle": "Standalone CPython 3.14",
+  "category": "language",
+  "version": "3.14.11+20261215",
+  "released_at": "2026-12-15",
+  "description": "Complete relocatable CPython 3.14 distribution (includes pip, venv, ssl, sqlite3, and tkinter) via Astral python-build-standalone.",
+  "publisher": "Astral / Python Software Foundation",
+  "homepage": "https://github.com/astral-sh/python-build-standalone/releases",
+  "license": "PSF-2.0 / MPL-2.0",
+  "official_source": true,
+  "detect": {
+    "binaries": ["python3", "python"],
+    "version_args": ["--version"]
+  },
+  "run_commands": {
+    ".py": "python \"${file}\""
+  },
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+      "checksum_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS",
+      "checksum_filename": "cpython-3.14.11+20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "python",
+      "strip_components": 0
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+      "checksum_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS",
+      "checksum_filename": "cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "python/bin",
+      "strip_components": 0
+    },
+    "linux-aarch64": {
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+      "checksum_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS",
+      "checksum_filename": "cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-install_only.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "python/bin",
+      "strip_components": 0
+    },
+    "macos-aarch64": {
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+      "checksum_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS",
+      "checksum_filename": "cpython-3.14.11+20261215-aarch64-apple-darwin-install_only.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "python/bin",
+      "strip_components": 0
+    },
+    "macos-x86_64": {
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+      "checksum_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS",
+      "checksum_filename": "cpython-3.14.11+20261215-x86_64-apple-darwin-install_only.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "python/bin",
+      "strip_components": 0
+    }
+  }
+}

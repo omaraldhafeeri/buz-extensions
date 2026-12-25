@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "go",
+  "name": "Go",
+  "subtitle": "Official Go Toolchain",
+  "category": "language",
+  "version": "1.27.5",
+  "released_at": "2026-12-08",
+  "description": "Official Go programming language toolchain (compiler, gofmt, go test, and module tools) from go.dev.",
+  "publisher": "The Go Authors (Google)",
+  "homepage": "https://go.dev/dl/",
+  "license": "BSD-3-Clause",
+  "official_source": true,
+  "detect": {
+    "binaries": [
+      "go"
+    ],
+    "version_args": [
+      "version"
+    ]
+  },
+  "run_commands": {
+    ".go": "go run \"${file}\""
+  },
+  "env": {
+    "GOROOT": "${installDir}"
+  },
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://go.dev/dl/go1.27.5.windows-amd64.zip",
+      "sha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+      "archive_type": "zip",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "windows-aarch64": {
+      "url": "https://go.dev/dl/go1.27.5.windows-arm64.zip",
+      "sha256": "b7e41817ec8dac63a69df507c489b0ea4d958e7fd14fd16e2cf3656b14abf2ef",
+      "archive_type": "zip",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "linux-x86_64": {
+      "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+      "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+      "archive_type": "tar.gz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "linux-aarch64": {
+      "url": "https://go.dev/dl/go1.27.5.linux-arm64.tar.gz",
+      "sha256": "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb",
+      "archive_type": "tar.gz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "macos-aarch64": {
+      "url": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz",
+      "sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+      "archive_type": "tar.gz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "macos-x86_64": {
+      "url": "https://go.dev/dl/go1.27.5.darwin-amd64.tar.gz",
+      "sha256": "830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597",
+      "archive_type": "tar.gz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "rust",
+  "name": "Rust",
+  "subtitle": "Official rustup + Cargo",
+  "category": "language",
+  "version": "1.29.2",
+  "released_at": "2026-10-20",
+  "description": "Official Rust toolchain manager (rustup, rustc, cargo, clippy, rustfmt) from static.rust-lang.org.",
+  "publisher": "The Rust Project Developers",
+  "homepage": "https://www.rust-lang.org/tools/install",
+  "license": "MIT OR Apache-2.0",
+  "official_source": true,
+  "requires": ["c"],
+  "detect": {
+    "binaries": ["rustc", "cargo"],
+    "version_args": ["--version"]
+  },
+  "run_commands": {
+    ".rs": "rustc \"${file}\" -o \"${fileDir}/${fileNameNoExt}\" && \"${fileDir}/${fileNameNoExt}\""
+  },
+  "env": {
+    "CARGO_HOME": "${installDir}/cargo",
+    "RUSTUP_HOME": "${installDir}/rustup"
+  },
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe",
+      "checksum_url": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe.sha256",
+      "archive_type": "binary",
+      "bin_subpath": "cargo/bin",
+      "notes": "Uses x86_64-pc-windows-gnu automatically when MSVC Build Tools are not installed."
+    },
+    "linux-x86_64": {
+      "url": "https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init",
+      "checksum_url": "https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init.sha256",
+      "archive_type": "binary",
+      "bin_subpath": "cargo/bin"
+    },
+    "linux-aarch64": {
+      "url": "https://static.rust-lang.org/rustup/dist/aarch64-unknown-linux-gnu/rustup-init",
+      "checksum_url": "https://static.rust-lang.org/rustup/dist/aarch64-unknown-linux-gnu/rustup-init.sha256",
+      "archive_type": "binary",
+      "bin_subpath": "cargo/bin"
+    },
+    "macos-aarch64": {
+      "url": "https://static.rust-lang.org/rustup/dist/aarch64-apple-darwin/rustup-init",
+      "checksum_url": "https://static.rust-lang.org/rustup/dist/aarch64-apple-darwin/rustup-init.sha256",
+      "archive_type": "binary",
+      "bin_subpath": "cargo/bin"
+    },
+    "macos-x86_64": {
+      "url": "https://static.rust-lang.org/rustup/dist/x86_64-apple-darwin/rustup-init",
+      "checksum_url": "https://static.rust-lang.org/rustup/dist/x86_64-apple-darwin/rustup-init.sha256",
+      "archive_type": "binary",
+      "bin_subpath": "cargo/bin"
+    }
+  }
+}
