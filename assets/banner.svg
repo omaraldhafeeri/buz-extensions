@@ -1,81 +1,99 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090B12"/>
-      <stop offset="55%" stop-color="#0E1322"/>
-      <stop offset="100%" stop-color="#11101C"/>
+    <!-- Premium Buz Zinc Graphite Surface (not pitch black — rich zinc-900 / zinc-950) -->
+    <linearGradient id="zincBg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="50%" stop-color="#141417"/>
+      <stop offset="100%" stop-color="#1C1C21"/>
     </linearGradient>
-    <radialGradient id="glowBlue" cx="24%" cy="30%" r="48%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+
+    <!-- Subtle top architectural light sheen (silver/zinc, zero neon clutter) -->
+    <radialGradient id="topSheen" cx="50%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#E4E4E7" stop-opacity="0.09"/>
+      <stop offset="55%" stop-color="#A1A1AA" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowViolet" cx="80%" cy="68%" r="46%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+
+    <!-- Subtle card surface gradient -->
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222226"/>
+      <stop offset="100%" stop-color="#1A1A1E"/>
+    </linearGradient>
+
+    <!-- Crisp subtle dot grid -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#FAFAFA" fill-opacity="0.055"/>
     </pattern>
+
+    <!-- Subtle metallic hairline border -->
+    <linearGradient id="borderShine" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#52525B" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#3F3F46" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#52525B" stop-opacity="0.45"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1200" height="340" rx="20" fill="url(#bg)"/>
-  <rect width="1200" height="340" rx="20" fill="url(#grid)"/>
-  <rect width="1200" height="340" rx="20" fill="url(#glowBlue)"/>
-  <rect width="1200" height="340" rx="20" fill="url(#glowViolet)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="19.25" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+  <!-- Base Container -->
+  <rect width="1200" height="340" rx="20" fill="url(#zincBg)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#dotGrid)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#topSheen)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="19.25" stroke="url(#borderShine)" stroke-width="1.5"/>
 
-  <!-- Top pill -->
-  <rect x="444" y="42" width="312" height="30" rx="15" fill="#161D30" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
-  <circle cx="464" cy="57" r="4" fill="#10B981"/>
-  <text x="606" y="61.5" text-anchor="middle" fill="#BAE6FD" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.6">OFFICIAL ZERO-TRUST REGISTRY</text>
+  <!-- Subtle top highlight hairline -->
+  <line x1="220" y1="1.2" x2="980" y2="1.2" stroke="#D4D4D8" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
 
-  <!-- Main Title -->
-  <text x="600" y="138" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="58" font-weight="800" letter-spacing="-1.4">Buz Extensions</text>
+  <!-- Top Pill Badge -->
+  <rect x="448" y="40" width="304" height="30" rx="15" fill="#232329" stroke="#3F3F46" stroke-width="1"/>
+  <circle cx="468" cy="55" r="3.8" fill="#10B981"/>
+  <text x="606" y="59.5" text-anchor="middle" fill="#D4D4D8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" letter-spacing="0.8">OFFICIAL ZERO-TRUST REGISTRY</text>
+
+  <!-- Main Heading -->
+  <text x="600" y="136" text-anchor="middle" fill="#FAFAFA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4">Buz Extensions</text>
 
   <!-- Subtitle -->
-  <text x="600" y="178" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400">Declarative, SHA-256 verified extensions that power up Buz IDE — without scripts or bloat.</text>
+  <text x="600" y="176" text-anchor="middle" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.5" font-weight="400">Declarative, SHA-256 verified extensions built natively for Buz IDE.</text>
 
-  <!-- 4 Category Cards -->
+  <!-- 4 Category Cards in Premium Zinc -->
   <!-- Card 1: Languages -->
-  <g transform="translate(132, 222)">
-    <rect width="218" height="72" rx="14" fill="#121827" stroke="#334155" stroke-width="1.2"/>
-    <rect x="16" y="16" width="40" height="40" rx="10" fill="#1E293B"/>
-    <path d="M31 30 25 36l6 6M41 30l6 6-6 6M37.5 28.5l-3 15" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="70" y="34" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Languages</text>
-    <text x="70" y="52" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Runtimes, LSP &amp; DAP</text>
+  <g transform="translate(132, 220)">
+    <rect width="218" height="74" rx="14" fill="url(#cardBg)" stroke="#33333A" stroke-width="1.2"/>
+    <rect x="16" y="17" width="40" height="40" rx="10" fill="#27272D" stroke="#3F3F46" stroke-width="1"/>
+    <path d="M31 31 25 37l6 6M41 31l6 6-6 6M37.5 29.5l-3 15" stroke="#E4E4E7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="35" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Languages</text>
+    <text x="70" y="53" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Runtimes, LSP &amp; DAP</text>
   </g>
 
   <!-- Card 2: AI Agents -->
-  <g transform="translate(370, 222)">
-    <rect width="218" height="72" rx="14" fill="#121827" stroke="#334155" stroke-width="1.2"/>
-    <rect x="16" y="16" width="40" height="40" rx="10" fill="#1E293B"/>
-    <rect x="24" y="25" width="22" height="17" rx="3" fill="#0F172A" stroke="#64748B" stroke-width="1.4"/>
-    <rect x="27" y="30" width="12" height="2.2" rx="1.1" fill="#10B981"/>
-    <circle cx="38" cy="36" r="5" fill="#0F172A" fill-opacity="0.4" stroke="#38BDF8" stroke-width="2"/>
-    <path d="M42 40 46 44" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="70" y="34" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">AI Agents</text>
-    <text x="70" y="52" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Review &amp; Security</text>
+  <g transform="translate(370, 220)">
+    <rect width="218" height="74" rx="14" fill="url(#cardBg)" stroke="#33333A" stroke-width="1.2"/>
+    <rect x="16" y="17" width="40" height="40" rx="10" fill="#27272D" stroke="#3F3F46" stroke-width="1"/>
+    <rect x="24" y="26" width="22" height="17" rx="3" fill="#18181B" stroke="#71717A" stroke-width="1.3"/>
+    <rect x="27" y="31" width="12" height="2.2" rx="1.1" fill="#10B981"/>
+    <circle cx="38" cy="37" r="4.8" fill="#18181B" fill-opacity="0.5" stroke="#38BDF8" stroke-width="1.9"/>
+    <path d="M41.8 40.8 45.8 44.8" stroke="#38BDF8" stroke-width="2.3" stroke-linecap="round"/>
+    <text x="70" y="35" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">AI Agents</text>
+    <text x="70" y="53" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Review &amp; Security</text>
   </g>
 
   <!-- Card 3: Themes -->
-  <g transform="translate(608, 222)">
-    <rect width="218" height="72" rx="14" fill="#121827" stroke="#334155" stroke-width="1.2"/>
-    <rect x="16" y="16" width="40" height="40" rx="10" fill="#1E1E2E"/>
-    <circle cx="30" cy="31" r="4.5" fill="#CBA6F7"/>
-    <circle cx="42" cy="31" r="4.5" fill="#7AA2F7"/>
-    <circle cx="36" cy="41" r="4.5" fill="#F7768E"/>
-    <text x="70" y="34" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Themes</text>
-    <text x="70" y="52" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Live IDE Previews</text>
+  <g transform="translate(608, 220)">
+    <rect width="218" height="74" rx="14" fill="url(#cardBg)" stroke="#33333A" stroke-width="1.2"/>
+    <rect x="16" y="17" width="40" height="40" rx="10" fill="#27272D" stroke="#3F3F46" stroke-width="1"/>
+    <circle cx="30" cy="32" r="4.3" fill="#CBA6F7"/>
+    <circle cx="42" cy="32" r="4.3" fill="#7AA2F7"/>
+    <circle cx="36" cy="42" r="4.3" fill="#F7768E"/>
+    <text x="70" y="35" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Themes</text>
+    <text x="70" y="53" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Live IDE Previews</text>
   </g>
 
   <!-- Card 4: Tools -->
-  <g transform="translate(846, 222)">
-    <rect width="218" height="72" rx="14" fill="#121827" stroke="#334155" stroke-width="1.2"/>
-    <rect x="16" y="16" width="40" height="40" rx="10" fill="#1E293B"/>
-    <path d="M26.5 36 34.5 28a2.83 2.83 0 0 1 4 4l-6 6" stroke="#A78BFA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M38.5 32a2.83 2.83 0 0 1 4 4l-6.5 6.5a.75.75 0 0 0 0 1.06l1.5 1.5" stroke="#A78BFA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M36.5 30 29.5 37a2.83 2.83 0 0 0 4 4l6-6" stroke="#A78BFA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="70" y="34" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Tools</text>
-    <text x="70" y="52" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">MCP &amp; Utilities</text>
+  <g transform="translate(846, 220)">
+    <rect width="218" height="74" rx="14" fill="url(#cardBg)" stroke="#33333A" stroke-width="1.2"/>
+    <rect x="16" y="17" width="40" height="40" rx="10" fill="#27272D" stroke="#3F3F46" stroke-width="1"/>
+    <path d="M26.5 37 34.5 29a2.83 2.83 0 0 1 4 4l-6 6" stroke="#E4E4E7" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.5 33a2.83 2.83 0 0 1 4 4l-6.5 6.5a.75.75 0 0 0 0 1.06l1.5 1.5" stroke="#E4E4E7" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36.5 31 29.5 38a2.83 2.83 0 0 0 4 4l6-6" stroke="#E4E4E7" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="35" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Tools</text>
+    <text x="70" y="53" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">MCP &amp; Utilities</text>
   </g>
 </svg>
