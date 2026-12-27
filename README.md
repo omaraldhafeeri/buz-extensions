@@ -46,6 +46,7 @@ Purpose-built AI agents that integrate natively into Buz IDE's workspace with cl
 
 ### 3. Themes
 Hand-picked dark color schemes validated against Buz IDE's theme contract — complete with a **live IDE preview** right inside the marketplace before you install.
+- **Zinc Premium** — Signature dark zinc-graphite surfaces (`#141417`) with brushed silver accents and high-contrast syntax.
 - **Catppuccin Mocha** — Soothing pastel accents over warm dark surfaces for long coding sessions.
 - **Tokyo Night** — Crisp electric blues and soft violet highlights inspired by Tokyo's skyline at night.
 

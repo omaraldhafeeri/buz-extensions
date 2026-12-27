@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "zinc-premium",
+  "name": "Zinc Premium",
+  "subtitle": "Refined Graphite & Silver Dark Theme",
+  "category": "theme",
+  "version": "1.0.0",
+  "released_at": "2026-12-28",
+  "description": "Adds the signature Zinc Premium dark theme (#141417 graphite base, #18181b elevated cards, crisp #fafafa text, and refined silver/emerald/sky syntax) to Buz IDE Appearance Settings.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "themes": [
+      {
+        "schemaVersion": "1.0",
+        "id": "zinc-premium",
+        "name": "Zinc Premium",
+        "description": "Architectural dark zinc-graphite theme with brushed silver accents, hairline borders, and balanced high-contrast syntax.",
+        "author": "Buz IDE Official",
+        "appearance": "dark",
+        "colors": {
+          "background": "#141417",
+          "foreground": "#fafafa",
+          "card": "#18181b",
+          "cardForeground": "#fafafa",
+          "popover": "#1c1c21",
+          "popoverForeground": "#fafafa",
+          "primary": "#e4e4e7",
+          "primaryForeground": "#141417",
+          "secondary": "#222226",
+          "secondaryForeground": "#e4e4e7",
+          "muted": "#222226",
+          "mutedForeground": "#a1a1aa",
+          "accent": "#27272d",
+          "accentForeground": "#fafafa",
+          "destructive": "#fb7185",
+          "destructiveForeground": "#141417",
+          "border": "#33333a",
+          "input": "#232329",
+          "ring": "#d4d4d8",
+          "scrollbarThumb": "#3f3f46",
+          "scrollbarThumbHover": "#52525b",
+          "editorBg": "#141417",
+          "editorFg": "#e4e4e7",
+          "editorGutterBg": "#18181b",
+          "editorGutterFg": "#71717a",
+          "editorActiveLine": "#1f1f24",
+          "editorSelection": "#32323a",
+          "editorCursor": "#fafafa"
+        },
+        "syntax": {
+          "comment": "#71717a",
+          "keyword": "#c4b5fd",
+          "operator": "#d4d4d8",
+          "function": "#7dd3fc",
+          "string": "#34d399",
+          "number": "#fbbf24",
+          "property": "#e4e4e7",
+          "type": "#67e8f9",
+          "variable": "#fafafa",
+          "punctuation": "#a1a1aa",
+          "tag": "#fda4af",
+          "inserted": "#10b981",
+          "deleted": "#fb7185",
+          "invalid": "#fb7185"
+        },
+        "terminal": {
+          "background": "#111114",
+          "foreground": "#e4e4e7",
+          "cursor": "#fafafa",
+          "selectionBackground": "#32323a"
+        },
+        "layout": {
+          "radius": "0.5rem"
+        }
+      }
+    ]
+  }
+}
