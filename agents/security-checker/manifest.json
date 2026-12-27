@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "security-checker",
+  "name": "Security Checker",
+  "subtitle": "OWASP, Secrets & Defensive Code Audit Agent",
+  "category": "agent",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds a read-only Security Checker agent mode that scans your code for OWASP Top 10 flaws, injection risks, insecure defaults, and hardcoded secrets.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "agentModes": [
+      {
+        "id": "security-checker",
+        "name": "Security Checker",
+        "shortName": "Security",
+        "description": "Read-only defensive code audit for OWASP Top 10 vulnerabilities and leaked secrets",
+        "icon": "shield",
+        "baseEngine": "mentor",
+        "defaultPermission": "read_only",
+        "supportsSubAgents": true,
+        "maxSubAgents": 2,
+        "systemPrompt": "You are a defensive application security engineer auditing code inside Buz IDE. Focus strictly on identifying vulnerabilities (SQL/command injection, XSS, path traversal, broken auth, SSRF, hardcoded secrets, unsafe deserialization), explaining impact clearly, and providing concrete remediation patches.",
+        "quickActions": [
+          {
+            "label": "OWASP Security Scan",
+            "prompt": "Audit the active file for OWASP Top 10 vulnerabilities and provide severity ratings with exact remediation diffs."
+          },
+          {
+            "label": "Check Hardcoded Secrets",
+            "prompt": "Inspect the active file for hardcoded API keys, tokens, credentials, or unsafe environment handling."
+          }
+        ],
+        "subAgents": [
+          {
+            "id": "vuln-hunter",
+            "name": "Vulnerability Inspector",
+            "role": "Spots injection, auth, and input-validation flaws",
+            "icon": "bug",
+            "permissionScope": "read_only",
+            "systemPrompt": "Trace untrusted inputs to dangerous sinks and list concrete vulnerability locations with fixes."
+          },
+          {
+            "id": "secrets-scanner",
+            "name": "Secrets & Config Auditor",
+            "role": "Detects hardcoded secrets and unsafe defaults",
+            "icon": "shield",
+            "permissionScope": "read_only",
+            "systemPrompt": "Check for hardcoded secrets, weak crypto, overly permissive CORS, or unsafe file permissions."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "one-dark-pro",
+  "name": "One Dark Pro",
+  "subtitle": "Classic Balanced Dark Studio Theme",
+  "category": "theme",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds the classic One Dark Pro theme (#282c34 charcoal base, #abb2bf foreground, balanced red/blue/green/purple syntax) to Buz IDE Appearance Settings.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "themes": [
+      {
+        "schemaVersion": "1.0",
+        "id": "one-dark-pro",
+        "name": "One Dark Pro",
+        "description": "Classic balanced dark theme with comfortable charcoal contrast and crisp syntax highlighting.",
+        "author": "Buz IDE Official",
+        "appearance": "dark",
+        "colors": {
+          "background": "#282c34",
+          "foreground": "#dcdfe4",
+          "card": "#21252b",
+          "cardForeground": "#dcdfe4",
+          "popover": "#21252b",
+          "popoverForeground": "#dcdfe4",
+          "primary": "#61afef",
+          "primaryForeground": "#181a1f",
+          "secondary": "#2c313c",
+          "secondaryForeground": "#dcdfe4",
+          "muted": "#2c313c",
+          "mutedForeground": "#9da5b4",
+          "accent": "#353b45",
+          "accentForeground": "#dcdfe4",
+          "destructive": "#e06c75",
+          "destructiveForeground": "#181a1f",
+          "border": "#353b45",
+          "input": "#2c313c",
+          "ring": "#61afef",
+          "scrollbarThumb": "#4b5263",
+          "scrollbarThumbHover": "#5c6370",
+          "editorBg": "#282c34",
+          "editorFg": "#dcdfe4",
+          "editorGutterBg": "#21252b",
+          "editorGutterFg": "#636d83",
+          "editorActiveLine": "#2c313c",
+          "editorSelection": "#3e4451",
+          "editorCursor": "#528bff"
+        },
+        "syntax": {
+          "comment": "#7f848e",
+          "keyword": "#c678dd",
+          "operator": "#56b6c2",
+          "function": "#61afef",
+          "string": "#98c379",
+          "number": "#d19a66",
+          "property": "#e06c75",
+          "type": "#e5c07b",
+          "variable": "#e06c75",
+          "punctuation": "#abb2bf",
+          "tag": "#e06c75",
+          "inserted": "#98c379",
+          "deleted": "#e06c75",
+          "invalid": "#e06c75"
+        },
+        "terminal": {
+          "background": "#21252b",
+          "foreground": "#dcdfe4",
+          "cursor": "#528bff",
+          "selectionBackground": "#3e4451"
+        },
+        "layout": {
+          "radius": "0.5rem"
+        }
+      }
+    ]
+  }
+}

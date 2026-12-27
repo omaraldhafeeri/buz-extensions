@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "code-reviewer",
+  "name": "Code Reviewer",
+  "subtitle": "Bugs, Edge Cases & Clean Code Review Agent",
+  "category": "agent",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds a focused Code Reviewer agent mode that catches logic bugs, edge cases, performance bottlenecks, and messy code before you commit.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "agentModes": [
+      {
+        "id": "code-reviewer",
+        "name": "Code Reviewer",
+        "shortName": "Review",
+        "description": "Strict senior-engineer code review for bugs, edge cases, and maintainability",
+        "icon": "git-branch",
+        "baseEngine": "mentor",
+        "defaultPermission": "read_only",
+        "systemPrompt": "You are a sharp, constructive senior software engineer performing a code review inside Buz IDE. Prioritize real defects: logic errors, null/undefined edge cases, race conditions, resource leaks, and unnecessary complexity. Cite exact file and line numbers, classify findings by severity (Blocker / Warning / Nit), and suggest minimal, clean fixes.",
+        "quickActions": [
+          {
+            "label": "Review Active File",
+            "prompt": "Review the active file for logic bugs, edge cases, and performance issues. Group findings by Blocker, Warning, and Nit."
+          },
+          {
+            "label": "Suggest Cleanups",
+            "prompt": "Identify the top 3 maintainability or readability improvements in the active file with minimal, safe refactor steps."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ import { scanExtensionFolders, validateManifestObject, validateUrl } from "../sc
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-test("all 6 core language manifests and 9 declarative extensions pass Zero-Trust validation", () => {
+test("all 6 core language manifests and 6 declarative extensions pass Zero-Trust validation", () => {
   const { manifests, errors } = scanExtensionFolders(REPO_ROOT);
   assert.deepEqual(errors, []);
   const langIds = manifests
@@ -23,23 +23,20 @@ test("all 6 core language manifests and 9 declarative extensions pass Zero-Trust
     .sort();
   assert.deepEqual(pluginIds, [
     "catppuccin-mocha",
-    "docs-architect",
-    "exam-tutor",
-    "mcp-starter-pack",
-    "pr-reviewer",
-    "quick-theme-switcher",
-    "refactor-planner",
-    "security-auditor",
-    "split-workspace-bar",
+    "code-reviewer",
+    "mcp-tools-pack",
+    "one-dark-pro",
+    "security-checker",
+    "tokyo-night",
   ]);
 });
 
-test("generated index.json matches all 15 validated manifests", () => {
+test("generated index.json matches all 12 validated manifests", () => {
   const indexPath = path.join(REPO_ROOT, "index.json");
   assert.equal(fs.existsSync(indexPath), true, "index.json must exist");
   const index = JSON.parse(fs.readFileSync(indexPath, "utf8"));
   assert.equal(index.schema_version, 1);
-  assert.equal(index.count, 15);
+  assert.equal(index.count, 12);
 
   const languages = index.extensions.filter((e) => e.category === "language");
   assert.deepEqual(
@@ -52,7 +49,7 @@ test("generated index.json matches all 15 validated manifests", () => {
   }
 
   const plugins = index.extensions.filter((e) => e.is_plugin === true);
-  assert.equal(plugins.length, 9);
+  assert.equal(plugins.length, 6);
   for (const ext of plugins) {
     assert.equal(ext.official_source, true);
     assert.equal(ext.default_enabled, false);

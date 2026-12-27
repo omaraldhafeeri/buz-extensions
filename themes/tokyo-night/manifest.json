@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "tokyo-night",
+  "name": "Tokyo Night",
+  "subtitle": "Clean Indigo Dark Developer Theme",
+  "category": "theme",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds the iconic Tokyo Night dark theme (#1a1b26 deep indigo base, crisp #c0caf5 text, cyan/blue/purple syntax) to Buz IDE Appearance Settings.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "themes": [
+      {
+        "schemaVersion": "1.0",
+        "id": "tokyo-night",
+        "name": "Tokyo Night",
+        "description": "Deep indigo night theme inspired by Tokyo's downtown lights with high-contrast syntax colors.",
+        "author": "Buz IDE Official",
+        "appearance": "dark",
+        "colors": {
+          "background": "#1a1b26",
+          "foreground": "#c0caf5",
+          "card": "#16161e",
+          "cardForeground": "#c0caf5",
+          "popover": "#16161e",
+          "popoverForeground": "#c0caf5",
+          "primary": "#7aa2f7",
+          "primaryForeground": "#15161e",
+          "secondary": "#24283b",
+          "secondaryForeground": "#c0caf5",
+          "muted": "#24283b",
+          "mutedForeground": "#9aa5ce",
+          "accent": "#292e42",
+          "accentForeground": "#c0caf5",
+          "destructive": "#f7768e",
+          "destructiveForeground": "#15161e",
+          "border": "#292e42",
+          "input": "#24283b",
+          "ring": "#7aa2f7",
+          "scrollbarThumb": "#3b4261",
+          "scrollbarThumbHover": "#545c7e",
+          "editorBg": "#1a1b26",
+          "editorFg": "#c0caf5",
+          "editorGutterBg": "#16161e",
+          "editorGutterFg": "#565f89",
+          "editorActiveLine": "#24283b",
+          "editorSelection": "#33467c",
+          "editorCursor": "#c0caf5"
+        },
+        "syntax": {
+          "comment": "#565f89",
+          "keyword": "#bb9af7",
+          "operator": "#89ddff",
+          "function": "#7aa2f7",
+          "string": "#9ece6a",
+          "number": "#ff9e64",
+          "property": "#73daca",
+          "type": "#2ac3de",
+          "variable": "#c0caf5",
+          "punctuation": "#89ddff",
+          "tag": "#f7768e",
+          "inserted": "#9ece6a",
+          "deleted": "#f7768e",
+          "invalid": "#f7768e"
+        },
+        "terminal": {
+          "background": "#16161e",
+          "foreground": "#c0caf5",
+          "cursor": "#c0caf5",
+          "selectionBackground": "#33467c"
+        },
+        "layout": {
+          "radius": "0.5rem"
+        }
+      }
+    ]
+  }
+}
