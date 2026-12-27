@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "exam-tutor",
+  "name": "CS Exam Tutor",
+  "subtitle": "Feynman & Dry-Run Study Agent",
+  "category": "agent",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds an Exam Tutor mode for students with step-by-step Feynman explanations, dry-run execution traces, and practice quizzes.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "contributes": {
+    "agentModes": [
+      {
+        "id": "exam-tutor",
+        "name": "CS Exam Tutor",
+        "shortName": "Tutor",
+        "description": "Guides students with Feynman explanations, dry-run tracing, and practice questions",
+        "icon": "sparkles",
+        "baseEngine": "mentor",
+        "defaultPermission": "read_only",
+        "supportsSubAgents": true,
+        "maxSubAgents": 2,
+        "systemPrompt": "Teach computer science concepts clearly using the Feynman technique, line-by-line dry-run tables, and targeted exam-style checkpoints without dumping full homework answers.",
+        "quickActions": [
+          {
+            "label": "Dry-Run Trace",
+            "prompt": "Walk me through a line-by-line dry-run trace of the active file showing variable values at each step."
+          },
+          {
+            "label": "Quiz Me",
+            "prompt": "Generate 3 short exam-style trace or conceptual questions based on the active file."
+          }
+        ],
+        "subAgents": [
+          {
+            "id": "feynman-explainer",
+            "name": "Feynman Explainer",
+            "role": "Breaks down logic in plain language",
+            "icon": "sparkles",
+            "permissionScope": "read_only",
+            "systemPrompt": "Explain the core algorithm or data structure in simple, intuitive terms."
+          },
+          {
+            "id": "quiz-maker",
+            "name": "Quiz Maker",
+            "role": "Crafts targeted practice questions",
+            "icon": "bookmark",
+            "permissionScope": "read_only",
+            "systemPrompt": "Create concise exam-style questions that test edge cases and output prediction."
+          }
+        ]
+      }
+    ]
+  }
+}

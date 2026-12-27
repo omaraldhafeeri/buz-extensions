@@ -14,6 +14,7 @@ export const TRUSTED_HOSTS = new Set([
   "api.adoptium.net",
   "llvm.org",
   "www.rust-lang.org",
+  "nodejs.org",
 ]);
 
 export const FORBIDDEN_EXTENSIONS = new Set([
@@ -43,7 +44,7 @@ const VALID_PLATFORMS = new Set([
 ]);
 
 const VALID_ARCHIVE_TYPES = new Set(["zip", "tar.gz", "tar.xz", "binary"]);
-const VALID_CATEGORIES = new Set(["language", "theme", "mentor", "tool"]);
+const VALID_CATEGORIES = new Set(["language", "theme", "mentor", "tool", "agent"]);
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,48}$/;
 
@@ -104,16 +105,66 @@ export function validateManifestObject(manifest, expectedDirId = null) {
     }
   }
 
-  if (!manifest.detect || !Array.isArray(manifest.detect.binaries) || manifest.detect.binaries.length === 0) {
-    errors.push("detect.binaries must be a non-empty array");
-  }
-  if (!manifest.detect || !Array.isArray(manifest.detect.version_args) || manifest.detect.version_args.length === 0) {
-    errors.push("detect.version_args must be a non-empty array");
+  const isDeclarativePlugin = manifest.is_plugin === true;
+
+  if (isDeclarativePlugin) {
+    if (!manifest.contributes || typeof manifest.contributes !== "object" || Array.isArray(manifest.contributes)) {
+      errors.push("declarative plug-ins (is_plugin: true) must define a contributes object");
+    } else {
+      const c = manifest.contributes;
+      const safeCmdRe = /^[a-zA-Z0-9._-]{1,64}$/;
+      const unsafeArgRe = /(?:[;&|`$<>\r\n\0]|\.\.[\\/])/;
+      if (Array.isArray(c.themes)) {
+        for (const t of c.themes) {
+          if (!t || typeof t !== "object" || t.schemaVersion !== "1.0" || !ID_RE.test(t.id ?? "")) {
+            errors.push("contributes.themes entries must have schemaVersion '1.0' and a valid id");
+          }
+        }
+      }
+      if (Array.isArray(c.mcpServers)) {
+        for (const s of c.mcpServers) {
+          if (!s || typeof s !== "object" || !ID_RE.test(s.id ?? "")) {
+            errors.push("contributes.mcpServers entries must have a valid id");
+            continue;
+          }
+          if (typeof s.command !== "string" || !safeCmdRe.test(s.command.trim())) {
+            errors.push(`contributes.mcpServers '${s.id}': unsafe command '${s.command}'`);
+          }
+          if (!Array.isArray(s.args) || s.args.some((a) => typeof a !== "string" || unsafeArgRe.test(a))) {
+            errors.push(`contributes.mcpServers '${s.id}': unsafe args`);
+          }
+        }
+      }
+      if (Array.isArray(c.formatters)) {
+        for (const f of c.formatters) {
+          if (!f || typeof f !== "object" || !ID_RE.test(f.id ?? "")) {
+            errors.push("contributes.formatters entries must have a valid id");
+            continue;
+          }
+          if (typeof f.command !== "string" || !safeCmdRe.test(f.command.trim())) {
+            errors.push(`contributes.formatters '${f.id}': unsafe command '${f.command}'`);
+          }
+          if (!Array.isArray(f.args) || f.args.some((a) => typeof a !== "string" || unsafeArgRe.test(a))) {
+            errors.push(`contributes.formatters '${f.id}': unsafe args`);
+          }
+          if (!Array.isArray(f.extensions) || f.extensions.length === 0) {
+            errors.push(`contributes.formatters '${f.id}': must declare file extensions`);
+          }
+        }
+      }
+    }
+  } else {
+    if (!manifest.detect || !Array.isArray(manifest.detect.binaries) || manifest.detect.binaries.length === 0) {
+      errors.push("detect.binaries must be a non-empty array");
+    }
+    if (!manifest.detect || !Array.isArray(manifest.detect.version_args) || manifest.detect.version_args.length === 0) {
+      errors.push("detect.version_args must be a non-empty array");
+    }
   }
 
-  if (!manifest.platforms || typeof manifest.platforms !== "object" || Object.keys(manifest.platforms).length === 0) {
+  if (!isDeclarativePlugin && (!manifest.platforms || typeof manifest.platforms !== "object" || Object.keys(manifest.platforms).length === 0)) {
     errors.push("platforms must define at least one OS/arch target");
-  } else {
+  } else if (manifest.platforms && typeof manifest.platforms === "object" && Object.keys(manifest.platforms).length > 0) {
     for (const [platformKey, entry] of Object.entries(manifest.platforms)) {
       if (!VALID_PLATFORMS.has(platformKey)) {
         errors.push(`unsupported platform key '${platformKey}'`);
@@ -149,7 +200,7 @@ export function validateManifestObject(manifest, expectedDirId = null) {
 }
 
 export function scanExtensionFolders(rootDir = REPO_ROOT) {
-  const categoryDirs = ["languages", "themes", "mentors", "tools"];
+  const categoryDirs = ["languages", "themes", "mentors", "tools", "agents"];
   const manifests = [];
   const errors = [];
 

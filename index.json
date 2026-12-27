@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "registry_name": "Buz IDE Official Extensions",
-  "generated_at": "2026-12-24T13:55:00Z",
-  "count": 5,
+  "generated_at": "2026-12-27T11:50:00Z",
+  "count": 15,
   "extensions": [
     {
       "id": "c",
@@ -63,6 +63,229 @@
           "bin_subpath": "bin",
           "strip_components": 1
         }
+      }
+    },
+    {
+      "id": "catppuccin-mocha",
+      "name": "Catppuccin Mocha",
+      "subtitle": "Soothing Pastel Dark Studio Theme Plug-in",
+      "category": "theme",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds the official Catppuccin Mocha dark color theme (#1e1e2e base, high-contrast #cdd6f4 text, mauve/blue/green syntax) directly to Buz IDE Appearance Settings.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "themes/catppuccin-mocha/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "themes": [
+          {
+            "schemaVersion": "1.0",
+            "id": "catppuccin-mocha",
+            "name": "Catppuccin Mocha",
+            "description": "Soothing pastel dark theme with high-contrast Mocha base and soft lavender accents.",
+            "author": "Buz IDE Official",
+            "appearance": "dark",
+            "colors": {
+              "background": "#1e1e2e",
+              "foreground": "#cdd6f4",
+              "card": "#181825",
+              "cardForeground": "#cdd6f4",
+              "popover": "#181825",
+              "popoverForeground": "#cdd6f4",
+              "primary": "#cba6f7",
+              "primaryForeground": "#11111b",
+              "secondary": "#313244",
+              "secondaryForeground": "#cdd6f4",
+              "muted": "#313244",
+              "mutedForeground": "#a6adc8",
+              "accent": "#45475a",
+              "accentForeground": "#cdd6f4",
+              "destructive": "#f38ba8",
+              "destructiveForeground": "#11111b",
+              "border": "#313244",
+              "input": "#313244",
+              "ring": "#cba6f7",
+              "scrollbarThumb": "#45475a",
+              "scrollbarThumbHover": "#585b70",
+              "editorBg": "#1e1e2e",
+              "editorFg": "#cdd6f4",
+              "editorGutterBg": "#181825",
+              "editorGutterFg": "#6c7086",
+              "editorActiveLine": "#2a2b3d",
+              "editorSelection": "#45475a",
+              "editorCursor": "#f5e0dc"
+            },
+            "syntax": {
+              "comment": "#6c7086",
+              "keyword": "#cba6f7",
+              "operator": "#89dceb",
+              "function": "#89b4fa",
+              "string": "#a6e3a1",
+              "number": "#fab387",
+              "property": "#b4befe",
+              "type": "#f9e2af",
+              "variable": "#cdd6f4",
+              "punctuation": "#9399b2",
+              "tag": "#f38ba8",
+              "inserted": "#a6e3a1",
+              "deleted": "#f38ba8",
+              "invalid": "#f38ba8"
+            },
+            "terminal": {
+              "background": "#181825",
+              "foreground": "#cdd6f4",
+              "cursor": "#f5e0dc",
+              "selectionBackground": "#45475a"
+            },
+            "layout": {
+              "radius": "0.5rem"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "docs-architect",
+      "name": "Docs Architect",
+      "subtitle": "README & API Documentation Agent",
+      "category": "agent",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds a Docs Architect mode with two sub-agents that extract public signatures and draft clean README and API usage examples.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "agents/docs-architect/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "agentModes": [
+          {
+            "id": "docs-architect",
+            "name": "Docs Architect",
+            "shortName": "Docs",
+            "description": "Generates concise API reference docs and runnable examples",
+            "icon": "bookmark",
+            "baseEngine": "mentor",
+            "defaultPermission": "read_only",
+            "supportsSubAgents": true,
+            "maxSubAgents": 2,
+            "systemPrompt": "Draft crisp, developer-friendly documentation grounded strictly in the actual exported APIs and types in the codebase.",
+            "quickActions": [
+              {
+                "label": "Draft API Docs",
+                "prompt": "Document all public functions, parameters, and return types in the active file with a minimal usage example."
+              }
+            ],
+            "subAgents": [
+              {
+                "id": "api-extractor",
+                "name": "API Extractor",
+                "role": "Catalogs exports, types, and errors",
+                "icon": "code",
+                "permissionScope": "read_only",
+                "systemPrompt": "List exported symbols, parameter types, defaults, and failure modes accurately."
+              },
+              {
+                "id": "example-writer",
+                "name": "Example Writer",
+                "role": "Writes minimal runnable examples",
+                "icon": "sparkles",
+                "permissionScope": "read_only",
+                "systemPrompt": "Write short, copy-pasteable usage snippets matching the exact signatures."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "exam-tutor",
+      "name": "CS Exam Tutor",
+      "subtitle": "Feynman & Dry-Run Study Agent",
+      "category": "agent",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds an Exam Tutor mode for students with step-by-step Feynman explanations, dry-run execution traces, and practice quizzes.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "agents/exam-tutor/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "agentModes": [
+          {
+            "id": "exam-tutor",
+            "name": "CS Exam Tutor",
+            "shortName": "Tutor",
+            "description": "Guides students with Feynman explanations, dry-run tracing, and practice questions",
+            "icon": "sparkles",
+            "baseEngine": "mentor",
+            "defaultPermission": "read_only",
+            "supportsSubAgents": true,
+            "maxSubAgents": 2,
+            "systemPrompt": "Teach computer science concepts clearly using the Feynman technique, line-by-line dry-run tables, and targeted exam-style checkpoints without dumping full homework answers.",
+            "quickActions": [
+              {
+                "label": "Dry-Run Trace",
+                "prompt": "Walk me through a line-by-line dry-run trace of the active file showing variable values at each step."
+              },
+              {
+                "label": "Quiz Me",
+                "prompt": "Generate 3 short exam-style trace or conceptual questions based on the active file."
+              }
+            ],
+            "subAgents": [
+              {
+                "id": "feynman-explainer",
+                "name": "Feynman Explainer",
+                "role": "Breaks down logic in plain language",
+                "icon": "sparkles",
+                "permissionScope": "read_only",
+                "systemPrompt": "Explain the core algorithm or data structure in simple, intuitive terms."
+              },
+              {
+                "id": "quiz-maker",
+                "name": "Quiz Maker",
+                "role": "Crafts targeted practice questions",
+                "icon": "bookmark",
+                "permissionScope": "read_only",
+                "systemPrompt": "Create concise exam-style questions that test edge cases and output prediction."
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -206,6 +429,213 @@
       }
     },
     {
+      "id": "mcp-starter-pack",
+      "name": "MCP Starter Pack",
+      "subtitle": "Curated 1-Click MCP Server Presets",
+      "category": "tool",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds vetted, opt-in Model Context Protocol server presets (Sequential Thinking, Memory Graph, and Context7 Docs) to Buz IDE's MCP Manager without auto-running any process.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "tools/mcp-starter-pack/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "mcpServers": [
+          {
+            "id": "sequential-thinking",
+            "name": "Sequential Thinking",
+            "description": "Structured step-by-step reasoning and hypothesis revision for complex debugging and architecture tasks.",
+            "command": "npx",
+            "args": [
+              "-y",
+              "@modelcontextprotocol/server-sequential-thinking"
+            ]
+          },
+          {
+            "id": "memory-graph",
+            "name": "Memory Knowledge Graph",
+            "description": "Persistent local entity-relation knowledge graph for retaining project decisions across sessions.",
+            "command": "npx",
+            "args": [
+              "-y",
+              "@modelcontextprotocol/server-memory"
+            ]
+          },
+          {
+            "id": "context7-docs",
+            "name": "Context7 Live Docs",
+            "description": "Fetch up-to-date, version-specific API documentation and code examples for modern libraries.",
+            "command": "npx",
+            "args": [
+              "-y",
+              "@upstash/context7-mcp"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js / TypeScript",
+      "subtitle": "Official Node.js 24 LTS Runtime",
+      "category": "language",
+      "version": "24.24.0",
+      "released_at": "2026-12-09",
+      "description": "Official portable Node.js 24 LTS runtime (node, npm, npx, corepack) for JavaScript, TypeScript, and MCP servers.",
+      "publisher": "OpenJS Foundation",
+      "homepage": "https://nodejs.org/",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "languages/nodejs/manifest.json",
+      "detect": {
+        "binaries": [
+          "node",
+          "npm"
+        ],
+        "version_args": [
+          "--version"
+        ]
+      },
+      "run_commands": {
+        ".js": "node \"${file}\"",
+        ".mjs": "node \"${file}\"",
+        ".cjs": "node \"${file}\""
+      },
+      "env": {},
+      "platforms": {
+        "windows-x86_64": {
+          "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+          "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+          "checksum_filename": "node-v24.24.0-win-x64.zip",
+          "archive_type": "zip",
+          "bin_subpath": "",
+          "strip_components": 1,
+          "notes": "Includes node.exe, npm.cmd, npx.cmd, and corepack."
+        },
+        "windows-aarch64": {
+          "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-arm64.zip",
+          "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+          "checksum_filename": "node-v24.24.0-win-arm64.zip",
+          "archive_type": "zip",
+          "bin_subpath": "",
+          "strip_components": 1
+        },
+        "linux-x86_64": {
+          "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+          "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+          "checksum_filename": "node-v24.24.0-linux-x64.tar.xz",
+          "archive_type": "tar.xz",
+          "bin_subpath": "bin",
+          "strip_components": 1
+        },
+        "linux-aarch64": {
+          "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.xz",
+          "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+          "checksum_filename": "node-v24.24.0-linux-arm64.tar.xz",
+          "archive_type": "tar.xz",
+          "bin_subpath": "bin",
+          "strip_components": 1
+        },
+        "macos-aarch64": {
+          "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz",
+          "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+          "checksum_filename": "node-v24.24.0-darwin-arm64.tar.gz",
+          "archive_type": "tar.gz",
+          "bin_subpath": "bin",
+          "strip_components": 1
+        },
+        "macos-x86_64": {
+          "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-x64.tar.gz",
+          "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+          "checksum_filename": "node-v24.24.0-darwin-x64.tar.gz",
+          "archive_type": "tar.gz",
+          "bin_subpath": "bin",
+          "strip_components": 1
+        }
+      }
+    },
+    {
+      "id": "pr-reviewer",
+      "name": "PR & Diff Reviewer",
+      "subtitle": "Strict Code Review Agent",
+      "category": "agent",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds a senior-engineer PR Reviewer mode that hunts logic bugs, race conditions, and performance bottlenecks before you commit.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "agents/pr-reviewer/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "agentModes": [
+          {
+            "id": "pr-reviewer",
+            "name": "PR Reviewer",
+            "shortName": "Review",
+            "description": "Reviews code for edge cases, regressions, and performance issues",
+            "icon": "git-branch",
+            "baseEngine": "mentor",
+            "defaultPermission": "read_only",
+            "supportsSubAgents": true,
+            "maxSubAgents": 2,
+            "systemPrompt": "Perform a strict Staff-Engineer code review. Prioritize correctness bugs, unhandled edge cases, resource leaks, and complexity regressions over nitpicks.",
+            "quickActions": [
+              {
+                "label": "Strict Review",
+                "prompt": "Review the active file like a strict PR reviewer and list concrete bugs or edge cases."
+              },
+              {
+                "label": "Perf Check",
+                "prompt": "Analyze time/space complexity and hidden performance bottlenecks in the active file."
+              }
+            ],
+            "subAgents": [
+              {
+                "id": "bug-hunter",
+                "name": "Edge-Case Hunter",
+                "role": "Finds null, boundary, and state bugs",
+                "icon": "bug",
+                "permissionScope": "read_only",
+                "systemPrompt": "Search for off-by-one errors, null dereferences, unhandled promise/error paths, and race conditions."
+              },
+              {
+                "id": "perf-checker",
+                "name": "Perf Checker",
+                "role": "Checks Big-O complexity and allocations",
+                "icon": "zap",
+                "permissionScope": "read_only",
+                "systemPrompt": "Flag unnecessary nested loops, blocking I/O, and avoidable allocations."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "python",
       "name": "Python",
       "subtitle": "Standalone CPython 3.14",
@@ -276,6 +706,135 @@
       }
     },
     {
+      "id": "quick-theme-switcher",
+      "name": "Quick Theme Switcher",
+      "subtitle": "One-Click Toolbar & Status Bar Theme Cycler",
+      "category": "tool",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds a one-click Theme Switcher button to the top toolbar and displays the active theme name in the status bar.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "tools/quick-theme-switcher/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "commands": [
+          {
+            "id": "quickTheme.cycle",
+            "title": "Cycle IDE Theme",
+            "description": "Switch immediately to the next installed Buz IDE color theme.",
+            "icon": "palette",
+            "action": "buz.theme.cycle"
+          },
+          {
+            "id": "quickTheme.openAppearance",
+            "title": "Open Appearance Settings",
+            "description": "Jump directly to the Appearance & Theme settings panel.",
+            "icon": "palette",
+            "action": "buz.settings.appearance"
+          }
+        ],
+        "toolbarButtons": [
+          {
+            "id": "quick-theme-toolbar-btn",
+            "command": "quickTheme.cycle",
+            "title": "Switch Theme ({{activeThemeName}})",
+            "icon": "palette",
+            "location": "header-right",
+            "order": 25,
+            "when": "always"
+          }
+        ],
+        "statusBarItems": [
+          {
+            "id": "quick-theme-status-item",
+            "command": "quickTheme.openAppearance",
+            "text": "{{activeThemeName}}",
+            "tooltip": "Click to customize Buz IDE theme",
+            "icon": "palette",
+            "alignment": "right",
+            "priority": 80,
+            "when": "always"
+          }
+        ]
+      }
+    },
+    {
+      "id": "refactor-planner",
+      "name": "Refactor Planner",
+      "subtitle": "Modular Architecture & Cleanup Agent",
+      "category": "agent",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds a Refactor Planner mode that identifies tight coupling and plans safe, minimal surgical edits without breaking behavior.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "agents/refactor-planner/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "agentModes": [
+          {
+            "id": "refactor-planner",
+            "name": "Refactor Planner",
+            "shortName": "Refactor",
+            "description": "Plans safe, incremental modular refactors with test verification",
+            "icon": "layers",
+            "baseEngine": "coder",
+            "defaultPermission": "read_write",
+            "supportsSubAgents": true,
+            "maxSubAgents": 2,
+            "systemPrompt": "Plan and execute small, behavior-preserving refactors. Identify duplication, oversized functions, and tight coupling, and verify changes against existing tests.",
+            "quickActions": [
+              {
+                "label": "Find Code Smells",
+                "prompt": "Identify the top 3 structural improvements in the active file and propose a safe step-by-step refactor."
+              }
+            ],
+            "subAgents": [
+              {
+                "id": "coupling-analyzer",
+                "name": "Coupling Analyzer",
+                "role": "Maps dependencies and responsibilities",
+                "icon": "layers",
+                "permissionScope": "read_only",
+                "systemPrompt": "Identify mixed concerns and suggest clean module boundaries."
+              },
+              {
+                "id": "test-guard",
+                "name": "Test Guard",
+                "role": "Checks test coverage before edits",
+                "icon": "wrench",
+                "permissionScope": "read_only",
+                "systemPrompt": "List which invariants and unit tests must stay green during refactoring."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "rust",
       "name": "Rust",
       "subtitle": "Official rustup + Cargo",
@@ -339,6 +898,143 @@
           "archive_type": "binary",
           "bin_subpath": "cargo/bin"
         }
+      }
+    },
+    {
+      "id": "security-auditor",
+      "name": "Security Auditor",
+      "subtitle": "OWASP & Secrets Review Agent",
+      "category": "agent",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds a read-only Security Auditor mode with two sub-agents for OWASP Top 10 vulnerability spotting and hardcoded secrets checks.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "agents/security-auditor/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "agentModes": [
+          {
+            "id": "security-auditor",
+            "name": "Security Auditor",
+            "shortName": "SecAudit",
+            "description": "Audits code for OWASP flaws, injection risks, and leaked secrets",
+            "icon": "shield",
+            "baseEngine": "mentor",
+            "defaultPermission": "read_only",
+            "supportsSubAgents": true,
+            "maxSubAgents": 2,
+            "systemPrompt": "Act as a strict Application Security Engineer. Identify concrete vulnerabilities (SQLi, XSS, SSRF, path traversal, auth bypass, hardcoded credentials) with exact line numbers, severity, and minimal remediation.",
+            "quickActions": [
+              {
+                "label": "OWASP Audit",
+                "prompt": "Audit the active file for OWASP Top 10 vulnerabilities, injection risks, and unsafe defaults."
+              },
+              {
+                "label": "Secrets Check",
+                "prompt": "Scan the active file for hardcoded keys, tokens, credentials, or insecure crypto usage."
+              }
+            ],
+            "subAgents": [
+              {
+                "id": "owasp-scanner",
+                "name": "OWASP Scanner",
+                "role": "Checks input validation, auth, and injection sinks",
+                "icon": "shield",
+                "permissionScope": "read_only",
+                "systemPrompt": "Trace untrusted inputs to dangerous sinks and flag OWASP Top 10 weaknesses."
+              },
+              {
+                "id": "secrets-hunter",
+                "name": "Secrets Hunter",
+                "role": "Detects hardcoded secrets and weak cryptography",
+                "icon": "bug",
+                "permissionScope": "read_only",
+                "systemPrompt": "Inspect constants, config strings, and crypto primitives for credential leaks or weak algorithms."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-workspace-bar",
+      "name": "Quick Split & Terminal",
+      "subtitle": "Fast Split Editor & Terminal Shortcuts",
+      "category": "tool",
+      "version": "1.0.0",
+      "released_at": "2026-12-27",
+      "description": "Adds one-click Split Editor and Terminal toggle controls to the editor title bar and status bar for faster multitasking.",
+      "publisher": "Buz IDE Official",
+      "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+      "license": "MIT",
+      "official_source": true,
+      "requires": [],
+      "manifest_path": "tools/split-workspace-bar/manifest.json",
+      "is_plugin": true,
+      "default_enabled": false,
+      "detect": {
+        "binaries": [],
+        "version_args": []
+      },
+      "run_commands": {},
+      "env": {},
+      "platforms": {},
+      "contributes": {
+        "commands": [
+          {
+            "id": "quickWorkspace.split",
+            "title": "Toggle Split Editor",
+            "description": "Open or close a side-by-side split editor pane.",
+            "icon": "columns",
+            "action": "buz.editor.splitHorizontal"
+          },
+          {
+            "id": "quickWorkspace.terminal",
+            "title": "Toggle Integrated Terminal",
+            "description": "Show or hide the Integrated Terminal panel.",
+            "icon": "terminal",
+            "action": "buz.terminal.toggle"
+          }
+        ],
+        "toolbarButtons": [
+          {
+            "id": "quick-split-editor-btn",
+            "command": "quickWorkspace.split",
+            "title": "Split Editor",
+            "activeTitle": "Close Split Editor",
+            "icon": "columns",
+            "location": "editor-title",
+            "order": 20,
+            "when": "hasActiveFile",
+            "activeWhen": "splitActive"
+          }
+        ],
+        "statusBarItems": [
+          {
+            "id": "quick-terminal-status-item",
+            "command": "quickWorkspace.terminal",
+            "text": "Terminal",
+            "activeText": "Terminal: Open",
+            "tooltip": "Toggle Integrated Terminal",
+            "icon": "terminal",
+            "alignment": "left",
+            "priority": 70,
+            "when": "always",
+            "activeWhen": "terminalOpen"
+          }
+        ]
       }
     }
   ]

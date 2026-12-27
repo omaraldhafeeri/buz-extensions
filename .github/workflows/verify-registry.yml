@@ -1,0 +1,32 @@
+name: Verify Zero-Trust Registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate manifests, rebuild index, and run tests
+        run: npm run verify
+
+      - name: Ensure index.json is in sync with manifests
+        run: |
+          if ! git diff --quiet index.json; then
+            echo "ERROR: index.json is out of date. Run 'npm run build-index' and commit."
+            exit 1
+          fi

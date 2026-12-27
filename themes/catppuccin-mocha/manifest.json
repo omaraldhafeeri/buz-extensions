@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "catppuccin-mocha",
+  "name": "Catppuccin Mocha",
+  "subtitle": "Soothing Pastel Dark Studio Theme Plug-in",
+  "category": "theme",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds the official Catppuccin Mocha dark color theme (#1e1e2e base, high-contrast #cdd6f4 text, mauve/blue/green syntax) directly to Buz IDE Appearance Settings.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "themes": [
+      {
+        "schemaVersion": "1.0",
+        "id": "catppuccin-mocha",
+        "name": "Catppuccin Mocha",
+        "description": "Soothing pastel dark theme with high-contrast Mocha base and soft lavender accents.",
+        "author": "Buz IDE Official",
+        "appearance": "dark",
+        "colors": {
+          "background": "#1e1e2e",
+          "foreground": "#cdd6f4",
+          "card": "#181825",
+          "cardForeground": "#cdd6f4",
+          "popover": "#181825",
+          "popoverForeground": "#cdd6f4",
+          "primary": "#cba6f7",
+          "primaryForeground": "#11111b",
+          "secondary": "#313244",
+          "secondaryForeground": "#cdd6f4",
+          "muted": "#313244",
+          "mutedForeground": "#a6adc8",
+          "accent": "#45475a",
+          "accentForeground": "#cdd6f4",
+          "destructive": "#f38ba8",
+          "destructiveForeground": "#11111b",
+          "border": "#313244",
+          "input": "#313244",
+          "ring": "#cba6f7",
+          "scrollbarThumb": "#45475a",
+          "scrollbarThumbHover": "#585b70",
+          "editorBg": "#1e1e2e",
+          "editorFg": "#cdd6f4",
+          "editorGutterBg": "#181825",
+          "editorGutterFg": "#6c7086",
+          "editorActiveLine": "#2a2b3d",
+          "editorSelection": "#45475a",
+          "editorCursor": "#f5e0dc"
+        },
+        "syntax": {
+          "comment": "#6c7086",
+          "keyword": "#cba6f7",
+          "operator": "#89dceb",
+          "function": "#89b4fa",
+          "string": "#a6e3a1",
+          "number": "#fab387",
+          "property": "#b4befe",
+          "type": "#f9e2af",
+          "variable": "#cdd6f4",
+          "punctuation": "#9399b2",
+          "tag": "#f38ba8",
+          "inserted": "#a6e3a1",
+          "deleted": "#f38ba8",
+          "invalid": "#f38ba8"
+        },
+        "terminal": {
+          "background": "#181825",
+          "foreground": "#cdd6f4",
+          "cursor": "#f5e0dc",
+          "selectionBackground": "#45475a"
+        },
+        "layout": {
+          "radius": "0.5rem"
+        }
+      }
+    ]
+  }
+}

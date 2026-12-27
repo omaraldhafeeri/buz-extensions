@@ -18,7 +18,7 @@ export function buildIndex(rootDir = REPO_ROOT) {
   const index = {
     schema_version: 1,
     registry_name: "Buz IDE Official Extensions",
-    generated_at: "2026-12-24T13:55:00Z",
+    generated_at: "2026-12-27T11:50:00Z",
     count: sorted.length,
     extensions: sorted.map(({ relPath, manifest }) => ({
       id: manifest.id,
@@ -34,10 +34,13 @@ export function buildIndex(rootDir = REPO_ROOT) {
       official_source: manifest.official_source,
       requires: manifest.requires ?? [],
       manifest_path: relPath,
-      detect: manifest.detect,
-      run_commands: manifest.run_commands,
+      ...(manifest.is_plugin ? { is_plugin: true } : {}),
+      ...(typeof manifest.default_enabled === "boolean" ? { default_enabled: manifest.default_enabled } : {}),
+      detect: manifest.detect ?? { binaries: [], version_args: [] },
+      run_commands: manifest.run_commands ?? {},
       env: manifest.env ?? {},
-      platforms: manifest.platforms,
+      platforms: manifest.platforms ?? {},
+      ...(manifest.contributes ? { contributes: manifest.contributes } : {}),
     })),
   };
 

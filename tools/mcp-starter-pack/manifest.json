@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "mcp-starter-pack",
+  "name": "MCP Starter Pack",
+  "subtitle": "Curated 1-Click MCP Server Presets",
+  "category": "tool",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds vetted, opt-in Model Context Protocol server presets (Sequential Thinking, Memory Graph, and Context7 Docs) to Buz IDE's MCP Manager without auto-running any process.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "detect": {
+    "binaries": [],
+    "version_args": []
+  },
+  "platforms": {},
+  "contributes": {
+    "mcpServers": [
+      {
+        "id": "sequential-thinking",
+        "name": "Sequential Thinking",
+        "description": "Structured step-by-step reasoning and hypothesis revision for complex debugging and architecture tasks.",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+      },
+      {
+        "id": "memory-graph",
+        "name": "Memory Knowledge Graph",
+        "description": "Persistent local entity-relation knowledge graph for retaining project decisions across sessions.",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-memory"]
+      },
+      {
+        "id": "context7-docs",
+        "name": "Context7 Live Docs",
+        "description": "Fetch up-to-date, version-specific API documentation and code examples for modern libraries.",
+        "command": "npx",
+        "args": ["-y", "@upstash/context7-mcp"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "docs-architect",
+  "name": "Docs Architect",
+  "subtitle": "README & API Documentation Agent",
+  "category": "agent",
+  "version": "1.0.0",
+  "released_at": "2026-12-27",
+  "description": "Adds a Docs Architect mode with two sub-agents that extract public signatures and draft clean README and API usage examples.",
+  "publisher": "Buz IDE Official",
+  "homepage": "https://github.com/omaraldhafeeri/buz-extensions",
+  "license": "MIT",
+  "official_source": true,
+  "is_plugin": true,
+  "default_enabled": false,
+  "contributes": {
+    "agentModes": [
+      {
+        "id": "docs-architect",
+        "name": "Docs Architect",
+        "shortName": "Docs",
+        "description": "Generates concise API reference docs and runnable examples",
+        "icon": "bookmark",
+        "baseEngine": "mentor",
+        "defaultPermission": "read_only",
+        "supportsSubAgents": true,
+        "maxSubAgents": 2,
+        "systemPrompt": "Draft crisp, developer-friendly documentation grounded strictly in the actual exported APIs and types in the codebase.",
+        "quickActions": [
+          {
+            "label": "Draft API Docs",
+            "prompt": "Document all public functions, parameters, and return types in the active file with a minimal usage example."
+          }
+        ],
+        "subAgents": [
+          {
+            "id": "api-extractor",
+            "name": "API Extractor",
+            "role": "Catalogs exports, types, and errors",
+            "icon": "code",
+            "permissionScope": "read_only",
+            "systemPrompt": "List exported symbols, parameter types, defaults, and failure modes accurately."
+          },
+          {
+            "id": "example-writer",
+            "name": "Example Writer",
+            "role": "Writes minimal runnable examples",
+            "icon": "sparkles",
+            "permissionScope": "read_only",
+            "systemPrompt": "Write short, copy-pasteable usage snippets matching the exact signatures."
+          }
+        ]
+      }
+    ]
+  }
+}

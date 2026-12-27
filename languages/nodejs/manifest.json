@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "nodejs",
+  "name": "Node.js / TypeScript",
+  "subtitle": "Official Node.js 24 LTS Runtime",
+  "category": "language",
+  "version": "24.24.0",
+  "released_at": "2026-12-09",
+  "description": "Official portable Node.js 24 LTS runtime (node, npm, npx, corepack) for JavaScript, TypeScript, and MCP servers.",
+  "publisher": "OpenJS Foundation",
+  "homepage": "https://nodejs.org/",
+  "license": "MIT",
+  "official_source": true,
+  "requires": [],
+  "detect": {
+    "binaries": [
+      "node",
+      "npm"
+    ],
+    "version_args": [
+      "--version"
+    ]
+  },
+  "run_commands": {
+    ".js": "node \"${file}\"",
+    ".mjs": "node \"${file}\"",
+    ".cjs": "node \"${file}\""
+  },
+  "env": {},
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+      "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+      "checksum_filename": "node-v24.24.0-win-x64.zip",
+      "archive_type": "zip",
+      "bin_subpath": "",
+      "strip_components": 1,
+      "notes": "Includes node.exe, npm.cmd, npx.cmd, and corepack."
+    },
+    "windows-aarch64": {
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-arm64.zip",
+      "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+      "checksum_filename": "node-v24.24.0-win-arm64.zip",
+      "archive_type": "zip",
+      "bin_subpath": "",
+      "strip_components": 1
+    },
+    "linux-x86_64": {
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+      "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+      "checksum_filename": "node-v24.24.0-linux-x64.tar.xz",
+      "archive_type": "tar.xz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "linux-aarch64": {
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.xz",
+      "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+      "checksum_filename": "node-v24.24.0-linux-arm64.tar.xz",
+      "archive_type": "tar.xz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "macos-aarch64": {
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz",
+      "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+      "checksum_filename": "node-v24.24.0-darwin-arm64.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    },
+    "macos-x86_64": {
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-x64.tar.gz",
+      "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+      "checksum_filename": "node-v24.24.0-darwin-x64.tar.gz",
+      "archive_type": "tar.gz",
+      "bin_subpath": "bin",
+      "strip_components": 1
+    }
+  }
+}
