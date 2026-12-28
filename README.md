@@ -15,6 +15,8 @@ Extend Buz IDE with sandboxed language toolchains, specialized AI agents, live-p
 
 [Browse Registry (`index.json`)](./index.json) · [Why Buz Extensions](#-why-buz-extensions) · [Categories](#-extension-categories) · [Verify Locally](#-for-contributors)
 
+**Languages:** English · [العربية](./README.ar.md)
+
 </div>
 
 ## What Is Buz Extensions?
@@ -69,3 +71,8 @@ This registry runs with zero external npm dependencies (Node.js `>= 18`). Before
 ```bash
 npm run verify
 ```
+
+## Languages
+
+- **English** (Current)
+- **[العربية (Arabic)](./README.ar.md)**
