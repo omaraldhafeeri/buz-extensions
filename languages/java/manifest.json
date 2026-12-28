@@ -4,7 +4,7 @@
   "name": "Java",
   "subtitle": "Eclipse Temurin 25 LTS",
   "category": "language",
-  "version": "25.0.5.1+2",
+  "version": "25.0.5+100000002.0.LTS",
   "released_at": "2026-11-20",
   "description": "Official Eclipse Adoptium Temurin OpenJDK 25 LTS toolchain (javac, java, jar, jshell) with full standard library.",
   "publisher": "Eclipse Adoptium",
@@ -28,32 +28,39 @@
   "platforms": {
     "windows-x86_64": {
       "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "archive_type": "zip",
+      "bin_subpath": "jdk-25.0.5+100000002.0.LTS/bin",
+      "strip_components": 0,
       "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
       "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip.sha256.txt",
-      "archive_type": "zip",
-      "bin_subpath": "bin",
-      "strip_components": 1
+      "checksum_filename": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
     },
     "linux-x86_64": {
       "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
-      "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz.sha256.txt",
       "archive_type": "tar.gz",
-      "bin_subpath": "bin",
-      "strip_components": 1
+      "bin_subpath": "jdk-25.0.5+100000002.0.LTS/bin",
+      "strip_components": 0,
+      "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+      "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz.sha256.txt",
+      "checksum_filename": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
     },
     "linux-aarch64": {
       "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz",
-      "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz.sha256.txt",
       "archive_type": "tar.gz",
-      "bin_subpath": "bin",
-      "strip_components": 1
+      "bin_subpath": "jdk-25.0.5+100000002.0.LTS/bin",
+      "strip_components": 0,
+      "sha256": "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984",
+      "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz.sha256.txt",
+      "checksum_filename": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
     },
     "macos-aarch64": {
       "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
-      "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz.sha256.txt",
       "archive_type": "tar.gz",
-      "bin_subpath": "Contents/Home/bin",
-      "strip_components": 1
+      "bin_subpath": "jdk-25.0.5+100000002.0.LTS/Contents/Home/bin",
+      "strip_components": 0,
+      "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "checksum_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz.sha256.txt",
+      "checksum_filename": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
     },
     "macos-x86_64": {
       "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz",
