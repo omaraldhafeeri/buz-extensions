@@ -13,7 +13,7 @@
 <br />
 وسّع قدرات Buz IDE بحزم لغات معزولة، وكلاء ذكاء اصطناعي متخصصين، ثيمات بمعاينة فورية، وأدوات MCP — كلها تُثبَّت بأمان بنقرة واحدة.
 
-[تصفّح الفهرس (`index.json`)](./index.json) · [لماذا Buz Extensions؟](#لماذا-buz-extensions) · [التصنيفات](#تصنيفات-الإضافات) · [التحقق محلياً](#للمساهمين)
+[الموقع الرسمي](https://buz.omaraldhafeeri.workers.dev/) · [تصفّح الفهرس (`index.json`)](./index.json) · [لماذا Buz Extensions؟](#لماذا-buz-extensions) · [التصنيفات](#تصنيفات-الإضافات) · [حساب X (@justiosa)](https://x.com/justiosa)
 
 **اللغات:** [English](./README.md) · العربية
 

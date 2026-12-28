@@ -13,7 +13,7 @@
 <br />
 Extend Buz IDE with sandboxed language toolchains, specialized AI agents, live-preview themes, and MCP tools — all installed safely in one click.
 
-[Browse Registry (`index.json`)](./index.json) · [Why Buz Extensions](#-why-buz-extensions) · [Categories](#-extension-categories) · [Verify Locally](#-for-contributors)
+[Official Website](https://buz.omaraldhafeeri.workers.dev/) · [Browse Registry (`index.json`)](./index.json) · [Why Buz Extensions](#-why-buz-extensions) · [Categories](#-extension-categories) · [X (@justiosa)](https://x.com/justiosa)
 
 **Languages:** English · [العربية](./README.ar.md)
 

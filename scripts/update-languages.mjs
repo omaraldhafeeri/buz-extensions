@@ -162,6 +162,7 @@ export function selectLatestJavaTemurin(assets) {
     ["linux-x86_64", "linux", "x64", "tar.gz"],
     ["linux-aarch64", "linux", "aarch64", "tar.gz"],
     ["macos-aarch64", "mac", "aarch64", "tar.gz"],
+    ["macos-x86_64", "mac", "x64", "tar.gz"],
   ];
 
   let version = null;
@@ -230,6 +231,7 @@ export function selectLatestPythonStandalone(release, minorPrefix = "3.14") {
     "x86_64-unknown-linux-gnu": ["linux-x86_64", "python/bin"],
     "aarch64-unknown-linux-gnu": ["linux-aarch64", "python/bin"],
     "aarch64-apple-darwin": ["macos-aarch64", "python/bin"],
+    "x86_64-apple-darwin": ["macos-x86_64", "python/bin"],
   };
 
   let pyVer = null;

@@ -57,8 +57,8 @@
           "strip_components": 1
         },
         "macos-aarch64": {
-          "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-macOS-ARM64.tar.xz",
-          "checksum_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/LLVM-23.1.8-macOS-ARM64.tar.xz.jsonl",
+          "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-macOS-ARM64.tar.xz",
+          "checksum_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-macOS-ARM64.tar.xz.jsonl",
           "archive_type": "tar.xz",
           "bin_subpath": "bin",
           "strip_components": 1
